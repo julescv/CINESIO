@@ -1,5 +1,5 @@
     <footer>
-        <p>@2025 - CinéSIO - support de TP BTS SIO SLAM</p>
+        <p>@2026 - CinéSIO - support de TP BTS SIO SLAM</p>
     </footer>
 </body>
 </html>
