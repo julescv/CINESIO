@@ -1,42 +1,61 @@
 <?php
 include __DIR__ . '/../src/includes/header.php';
-require __DIR__ . '/../src/data/data.php';
 require __DIR__ . '/../src/lib/function.php';
+
+require __DIR__.'/../src/repositories/filmRepository.php';
+require __DIR__.'/../src/repositories/genreRepository.php';
+require __DIR__.'/../src/repositories/paysRepository.php';
+
+$films = findAllFilms();
+$genres = findAllGenres();
+$pays = findAllPays();
+
 $nombreFilms = count($films);
 
 ?>
 
 
 <main>
-    <div class="titre" ><h1>Catalogue des films</h1><p>il y a actuellement <span class="violet"><?= $nombreFilms ?></span> films dans le catalogue.</p></div>
-    <div class="cards">
-        <?php foreach ($films as $film) : 
-            // calcul de la durée en format H:m
-            $durée = transfoDuree($film['duree']);
-            $synopsis = strlen($film['synopsis']) > 77 ? substr($film['synopsis'], 0, 77) . '...' : $film['synopsis'];
-            $pays = strtoupper(substr($film['pays'], 0, 3));
-            ?>
-            <div class="card up">
+    
+        <div class="titre" ><h1>Catalogue des films</h1><p>il y a actuellement <span class="violet"><?= $nombreFilms ?></span> films dans le catalogue.</p></div>
+        <?php if ($nombreFilms === 0) : ?>
+            <div class="rien"><h1>Aucun film trouvé dans le catalogue.<br>Nous nous excusons pour ce désagrément.</h1></div>
+        <?php else : ?>
+            <div class="cards">
+
                 
-                <div class="image">
-                    <button class="pays"><?= $pays; ?></button>
-                    <img src="<?= $film['image']; ?>" alt="<?= $film['titre']; ?>">
+                
+                <?php 
+                
+                foreach ($films as $film) : 
+                    // calcul de la durée en format H:m
+                    $durée = transfoDuree($film['duree']);
+                    $synopsis = strlen($film['synopsis']) > 77 ? substr($film['synopsis'], 0, 77) . '...' : $film['synopsis'];
                     
-                </div>
+                    ?>
+                    <div class="card up">
+                        
+                        <div class="image">
+                            <button class="pays"><?= $film['pays_nom']; ?></button>
+                            <img src="<?= $film['image']; ?>" alt="<?= $film['titre']; ?>">
+                            
+                            </div>
 
-                <div class="information">
-                    <h2><?= $film['titre']; ?></h2>
-                    <p><?= $film['genre']; ?> . <?= $durée ?></p>
-                    <p><?= $synopsis; ?></p>
-                    
-                </div>
-                <button class="details">
-                    <a href="#"?>Détails</a>
-                </button>
+                        <div class="information">
+                            <h2><?= $film['titre']; ?></h2>
+                            <p><?= $film['genre_nom']; ?> . <?= $durée ?></p>
+                            <p><?= $synopsis; ?></p>
+                            
+                        </div>
+                        <!-- ?id=<?= $film['id'] ?> -->
+                        <button class="details">
+                            <a href="detail-film.php?id=<?= $film['id'] ?>">Détails</a>
+                        </button>
 
+                    </div>
+                <?php endforeach ?>
             </div>
-        <?php endforeach ?>
-    </div>
+    <?php endif ?>
 </main>
 
 
