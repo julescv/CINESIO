@@ -16,5 +16,24 @@ function findAllFilms(): array {
     return $films;
 };
 
+function insertFilm(string $titre, string $dateSortie, int $duree, string $synopsis, string $image, int $idGenre, int $idPays): bool {
+    
+    $connexion = connectDatabase();
+
+    $requeteSQL = "INSERT INTO film (titre, date_sortie, duree, synopsis, image, id_genre, id_pays) 
+                    VALUES (:titre, :date_sortie, :duree, :synopsis, :image, :id_genre, :id_pays)";
+    $requete = $connexion->prepare($requeteSQL);
+    
+    $requete->bindParam(':titre', $titre);
+    $requete->bindParam(':date_sortie', $dateSortie);
+    $requete->bindParam(':duree', $duree, PDO::PARAM_INT);
+    $requete->bindParam(':synopsis', $synopsis);
+    $requete->bindParam(':image', $image);
+    $requete->bindParam(':id_genre', $idGenre, PDO::PARAM_INT);
+    $requete->bindParam(':id_pays', $idPays, PDO::PARAM_INT);
+    
+    return $requete->execute();
+};
+
 ?>
 

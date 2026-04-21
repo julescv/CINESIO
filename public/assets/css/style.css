@@ -4,6 +4,10 @@
     
     font-family: sans-serif;
 }
+
+body {
+    padding-top: 130px;
+}
 .violet {
     color: #8000FF;
     font-weight: bolder;
@@ -25,9 +29,14 @@ header {
     border : rgba(128, 128, 128, 0.274) solid 1px;
     justify-content: center;
     align-items: center;
-    margin-top: 5px;
-    margin-bottom: 5%;
-
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background-color: white;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .header0 {
@@ -54,6 +63,11 @@ header {
     gap: 20px;
     
 
+}
+
+header a {
+    text-decoration: none;
+    color: inherit;
 }
 
 content{
@@ -212,6 +226,28 @@ footer {
     margin-left: 20%;
     margin-right: 20%;
     
+}
+
+.retour a {
+    text-decoration: none;
+    color: #161616;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: 2px solid #161616;
+    background-color: transparent;
+}
+
+.retour a:hover {
+    background-color: #8000FF;
+    color: white;
+    border-color: #8000FF;
+    transform: translateX(-4px);
 }
 
 .Ddetail {

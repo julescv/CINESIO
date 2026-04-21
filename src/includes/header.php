@@ -16,8 +16,9 @@
         </div>
         <div class="header2">
             <div class="up"><span class="violet"><a href="index.php">Accueil</a></span></div>
-            <div class="up"><span class="bolder gray">Catalogue</span></div>
-            <div class="up"><span class="bolder gray">Contact</span></div>
+            <div class="up"><span class="bolder gray"><a href="index.php">Catalogue</a></span></div>
+            <div class="up"><span class="violet"><a href="ajout.php">Ajouter un film</a></span></div>
+            <div class="up"><span class="bolder gray"><a href="contact.php">Contact</a></span></div>
         </div>
     </div>
     

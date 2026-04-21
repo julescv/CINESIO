@@ -28,7 +28,7 @@ if ($id === "") {
 }
 ?>
 <main class="Dmain">
-    <h3 class="retour"><- retour au catalogue</h3>
+    <h3 class="retour"><a href="index.php">← Retour au catalogue</a></h3>
     <div class="Ddetail">
         <?php if ($messageErreur !== "") : ?>
             <p class="Dp"><?= $messageErreur ?>l'id est de <?= $id ?></p>
@@ -48,7 +48,7 @@ if ($id === "") {
                     <h2 class="Dh2"><?= $filmsRecherche['titre'] ?></h2>
                     <p class="Dp"><?= transfoDuree($filmsRecherche['duree']) ?></p>
                     <h3 class="Dh3">Synopsis</h3>
-                    <p class="Dp syno"><?= $filmsRecherche['synopsis'] ?><br>blababalabalbalaablab ababbaabababaalbalbab labablablababablabllabblablaa blablablblabalablabllabablablablbl ablablablabalbla</p>
+                    <p class="Dp syno"><?= $filmsRecherche['synopsis'] ?></p>
                 </div>
                 <div class="plus_tard">
                     <button class="tard">

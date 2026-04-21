@@ -36,7 +36,7 @@ $nombreFilms = count($films);
                     <div class="card up">
                         
                         <div class="image">
-                            <button class="pays"><?= $film['pays_nom']; ?></button>
+                            <button class="pays"><?= $film['initiale']; ?></button>
                             <img src="<?= $film['image']; ?>" alt="<?= $film['titre']; ?>">
                             
                             </div>
