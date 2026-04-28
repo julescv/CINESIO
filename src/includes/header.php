@@ -25,8 +25,8 @@
                 </span>
             </div>
             <div class="up">
-                <span class="bolder gray">
-                    <a href="index.php">Catalogue</a>
+                <span class="<?php echo (basename($_SERVER['PHP_SELF']) === 'inscription.php') ? 'violet' : 'bolder gray'; ?>">
+                    <a href="inscription.php">Inscription</a>
                 </span>
             </div>
             <div class="up">

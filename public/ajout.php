@@ -70,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
         <?php endif; ?>
 
-        <form method="POST" class="form-ajout">
+        <form method="POST" class="form-ajout" novalidate>
             <div class="form-group full-width">
                 <label for="titre">Titre du film <span class="required">*</span></label>
                 <input 
