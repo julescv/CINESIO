@@ -5,21 +5,13 @@ function findUtilisateurByEmail(string $email) : bool {
     
     $connexion = connectDatabase();
 
-    $requeteSQL = "SELECT * FROM utilisateur";
-    $requete = $connexion -> prepare($requeteSQL);
-    $requete->execute();
+    $requeteSQL = "SELECT * FROM utilisateur WHERE email = :email";
+    $requete = $connexion->prepare($requeteSQL);
+    $requete->execute([":email" => $email]);
 
     $requete->setFetchMode(PDO::FETCH_ASSOC);
-    $users = $requete->fetchAll();
-    $trouve = false;
-    foreach ($users as $user ) {
-        if ($user["email"] == $email) {
-            $trouve = true;
-            break;
-        }
-        
-    }
-    return $trouve;
+    $user = $requete->fetch();
+    return $user !== false;
 };
 
 
@@ -28,21 +20,13 @@ function findUtilisateurByPseudo(string $pseudo) : bool {
     
     $connexion = connectDatabase();
 
-    $requeteSQL = "SELECT * FROM utilisateur";
-    $requete = $connexion -> prepare($requeteSQL);
-    $requete->execute();
+    $requeteSQL = "SELECT * FROM utilisateur WHERE pseudo = :pseudo";
+    $requete = $connexion->prepare($requeteSQL);
+    $requete->execute([":pseudo" => $pseudo]);
 
     $requete->setFetchMode(PDO::FETCH_ASSOC);
-    $users = $requete->fetchAll();
-    $trouve = false;
-    foreach ($users as $user ) {
-        if ($user["pseudo"] == $pseudo) {
-            $trouve = true;
-            break;
-        }
-        
-    }
-    return $trouve;
+    $user = $requete->fetch();
+    return $user !== false;
 };
 
 
@@ -76,66 +60,40 @@ function getPseudoFromEmail(string $email) : ?string {
     
     $connexion = connectDatabase();
 
-    $requeteSQL = "SELECT * FROM utilisateur";
-    $requete = $connexion -> prepare($requeteSQL);
-    $requete->execute();
+    $requeteSQL = "SELECT pseudo FROM utilisateur WHERE email = :email";
+    $requete = $connexion->prepare($requeteSQL);
+    $requete->execute([":email" => $email]);
 
     $requete->setFetchMode(PDO::FETCH_ASSOC);
-    $users = $requete->fetchAll();
-    $trouvePseudo = null;
-    foreach ($users as $user ) {
-        if ($user["email"] == $email) {
-            $trouvePseudo = $user["pseudo"];
-            break;
-        }
-        
-    }
-    return $trouvePseudo;
+    $user = $requete->fetch();
+    return $user ? $user["pseudo"] : null;
 };
 
 function getMDPFromEmail(string $email) : ?string {
     
     $connexion = connectDatabase();
 
-    $requeteSQL = "SELECT * FROM utilisateur";
-    $requete = $connexion -> prepare($requeteSQL);
-    $requete->execute();
+    $requeteSQL = "SELECT mot_de_passe FROM utilisateur WHERE email = :email";
+    $requete = $connexion->prepare($requeteSQL);
+    $requete->execute([":email" => $email]);
 
     $requete->setFetchMode(PDO::FETCH_ASSOC);
-    $users = $requete->fetchAll();
-    $trouveMDP = null;
-    foreach ($users as $user ) {
-        echo "1\n";
-        if ($user["email"] == $email) {
-            $trouveMDP = $user["mot_de_passe"];
-            break;
-        }
-        
-    }
-    return $trouveMDP;
+    $user = $requete->fetch();
+    return $user ? $user["mot_de_passe"] : null;
 };
 
 
-function getIDFromEmail(string $id) : ?string {
+function getIDFromEmail(string $email) : ?string {
     
     $connexion = connectDatabase();
 
-    $requeteSQL = "SELECT * FROM utilisateur";
-    $requete = $connexion -> prepare($requeteSQL);
-    $requete->execute();
+    $requeteSQL = "SELECT id FROM utilisateur WHERE email = :email";
+    $requete = $connexion->prepare($requeteSQL);
+    $requete->execute([":email" => $email]);
 
     $requete->setFetchMode(PDO::FETCH_ASSOC);
-    $users = $requete->fetchAll();
-    $trouveID = null;
-    foreach ($users as $user ) {
-        echo "1\n";
-        if ($user["id"] == $id) {
-            $trouveID = $user["id"];
-            break;
-        }
-        
-    }
-    return $trouveID;
+    $user = $requete->fetch();
+    return $user ? $user["id"] : null;
 };
 
 
