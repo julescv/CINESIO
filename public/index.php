@@ -1,4 +1,5 @@
 <?php
+session_start();
 include __DIR__ . '/../src/includes/header.php';
 require __DIR__ . '/../src/lib/function.php';
 
@@ -16,8 +17,11 @@ $nombreFilms = count($films);
 
 
 <main>
-    
-        <div class="titre" ><h1>Catalogue des films</h1><p>il y a actuellement <span class="violet"><?= $nombreFilms ?></span> films dans le catalogue.</p></div>
+        <?php if (isset($_SESSION["utilisateur"])) : ?>
+            <div class="titre" ><h1>Bonjour <?= $_SESSION["utilisateur"]["pseudo"] ?>, voici notre catalogue des films</h1><p>il y a actuellement <span class="violet"><?= $nombreFilms ?></span> films dans le catalogue.</p></div>
+        <?php else : ?>
+            <div class="titre" ><h1>Catalogue des films</h1><p>il y a actuellement <span class="violet"><?= $nombreFilms ?></span> films dans le catalogue.</p></div>
+        <?php endif ?>
         <?php if ($nombreFilms === 0) : ?>
             <div class="rien"><h1>Aucun film trouvé dans le catalogue.<br>Nous nous excusons pour ce désagrément.</h1></div>
         <?php else : ?>
@@ -61,4 +65,7 @@ $nombreFilms = count($films);
 
 <?php 
 include __DIR__ . '/../src/includes/footer.php';
+?>
+<?php
+print_r($_SESSION)
 ?>

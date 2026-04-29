@@ -1,3 +1,7 @@
+<?php
+session_start();
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,16 +28,36 @@
                     <a href="index.php">Accueil</a>
                 </span>
             </div>
+            
+            <?php if (!(isset($_SESSION["utilisateur"]))) : ?>
+            
+            <div class="up">
+                <span class="<?php echo (basename($_SERVER['PHP_SELF']) === 'connexion.php') ? 'violet' : 'bolder gray'; ?>">
+                    <a href="connexion.php">connexion</a>
+                </span>
+            </div>
             <div class="up">
                 <span class="<?php echo (basename($_SERVER['PHP_SELF']) === 'inscription.php') ? 'violet' : 'bolder gray'; ?>">
                     <a href="inscription.php">Inscription</a>
                 </span>
             </div>
+            
+            <?php else : ?>
             <div class="up">
                 <span class="<?php echo (basename($_SERVER['PHP_SELF']) === 'ajout.php') ? 'violet' : 'bolder gray'; ?>">
                     <a href="ajout.php">Ajouter un film</a>
                 </span>
             </div>
+            <div class="up logo">
+                <p class="bolder gray"><i class="bi bi-person"></i> <?= $_SESSION["utilisateur"]["pseudo"] ?></p>
+            </div>
+            <div class="up">
+                <span class="<?php echo (basename($_SERVER['PHP_SELF']) === 'deconnexion.php') ? 'violet' : 'bolder gray'; ?>">
+                    <a href="deconnexion.php"><i class="bi bi-upload logo2"></i></a>
+                </span>
+            </div>
+            <?php endif ?>
+            
             <div class="up">
                 <span class="<?php echo (basename($_SERVER['PHP_SELF']) === 'contact.php') ? 'violet' : 'bolder gray'; ?>">
                     <a href="contact.php">Contact</a>

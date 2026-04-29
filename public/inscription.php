@@ -8,7 +8,7 @@ require __DIR__ . '/../src/repositories/utilisateurRepository.php';
 
 $message = '';
 $messageType = '';
-
+$succesInscription = false;
 // Traitement du formulaire d'inscription
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 	$email = trim($_POST['email'] ?? '');
@@ -46,7 +46,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 			createUtilisateur($data);
 			$message = "Inscription réussie ! Vous pouvez maintenant vous connecter.";
 			$messageType = "success";
+			$succesInscription = true;
 			$_POST = [];
+
 		} catch (Exception $e) {
 			$message = "Erreur lors de l'inscription : " . $e->getMessage();
 			$messageType = "error";
@@ -72,7 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 				<?= $message ?>
 			</div>
 		<?php endif; ?>
-
+		<?php if (!$succesInscription) : ?>
 		<form method="POST" class="form-ajout" novalidate>
 			<div class="form-group full-width">
 				<label for="email">Adresse Email <span class="required">*</span></label>
@@ -125,6 +127,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 				<i class="bi bi-person-plus"></i> M'inscrire maintenant
 			</button>
 		</form>
+		<?php endif; ?>
 		<div style="margin-top: 20px; text-align: center;">
 			Déjà un compte ? <a href="connexion.php">Connectez-vous</a>
 		</div>
