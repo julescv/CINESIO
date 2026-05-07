@@ -1,4 +1,5 @@
 <?php
+session_start();
 include __DIR__ . '/../src/includes/header.php';
 require __DIR__ . '/../src/config/database.php';
 require __DIR__ . '/../src/lib/function.php';
@@ -11,6 +12,10 @@ $genres = findAllGenres();
 $pays = findAllPays();
 $message = '';
 $messageType = '';
+if (!isset ($_SESSION["utilisateur"])){
+    header("Location: index.php");
+    exit();
+}
 
 // Traitement de la soumission du formulaire
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -21,6 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $image = trim($_POST['image'] ?? '');
     $idGenre = (int)($_POST['genre'] ?? 0);
     $idPays = (int)($_POST['pays'] ?? 0);
+    $userAjout = $_SESSION["utilisateur"]["pseudo"];
 
     // Validation des champs
     $erreurs = [];
